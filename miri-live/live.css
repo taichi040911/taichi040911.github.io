@@ -102,7 +102,8 @@ body.watching.still, body.watching.still * { cursor: none; }
 .card .chip { min-height: 48px; padding: 0 20px; font-size: 15px; }
 .card.end { top: auto; bottom: 7cqh; transform: translate(-50%, 0); }
 .card.end .mine { height: 64px; margin: 0 0 20px; }
-.veil { position: absolute; inset: auto 0 0; height: 62%; background: linear-gradient(transparent, #04050cd9 62%); animation: calm 1.2s both; }
+@media (min-width: 900px) { .card.end { width: max-content; max-width: 94cqw; } } /* one row: her face stays free */
+.veil { position: absolute; inset: auto 0 0; height: 54%; background: linear-gradient(transparent, #04050cd9 62%); animation: calm 1.2s both; }
 .mine { display: flex; justify-content: center; align-items: end; gap: 10px; height: 96px; margin: 0 0 26px; }
 .mine i { width: 10px; border-radius: 5px; background: var(--c); box-shadow: 0 0 22px var(--c); }
 
