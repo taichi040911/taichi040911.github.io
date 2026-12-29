@@ -93,7 +93,11 @@ h1{
 }
 .frame{max-width:1200px;margin:auto;padding:clamp(22px,4vw,54px) clamp(18px,4vw,54px) 0;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-9px}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
-.steps img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.steps figure{position:relative;border:2px solid var(--ink)}
+.steps img,.steps video{display:block;width:100%;height:auto}
+.steps video{position:absolute;inset:0;height:100%}
+.steps figure:has(video){outline:3px solid var(--red)}
+.move{min-height:44px;margin-top:.7em;padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.28em;cursor:pointer}
 .steps p,dd{font-family:Pencil,Print,sans-serif;color:var(--graphite)}
 .steps p{margin-top:.35em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;text-wrap:balance}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin:clamp(34px,5vw,64px) 0}
@@ -161,11 +165,38 @@ dd{font-size:clamp(20px,1.75vw,25px);line-height:1.35}
 <main class="sheet">
   <div class="frame">
     <ol class="steps">
-      <li><img src="img/step1-en.webp" width="1200" height="675" loading="lazy" alt="Through a round porthole, a steel column with a plate that reads D-2"><p>Drive up to a column. Stop.</p></li>
-      <li><img src="img/step2-en.webp" width="1200" height="675" loading="lazy" alt="The arm holds the column and the gauge needle points at 1,200"><p>Grip it and read the needle.</p></li>
-      <li><img src="img/step3-en.webp" width="1200" height="675" loading="lazy" alt="The drawing of the columns, with measurements written under their numbers"><p>The number goes on the drawing in pencil.</p></li>
-      <li><img src="img/step4-en.webp" width="1200" height="675" loading="lazy" alt="The arm is holding a column covered in scales"><p>On this one, the needle will not settle.</p></li>
+      <li><figure><img src="img/step1-en.webp" width="1200" height="675" loading="lazy" alt="Through a round porthole, a steel column with a plate that reads D-2"></figure><p>Drive up to a column. Stop.</p></li>
+      <li><figure><img src="img/step2-en.webp" width="1200" height="675" loading="lazy" alt="The arm holds the column and the gauge needle points at 1,200"></figure><p>Grip it and read the needle.</p></li>
+      <li><figure><img src="img/step3-en.webp" width="1200" height="675" loading="lazy" alt="The drawing of the columns, with measurements written under their numbers"></figure><p>The number goes on the drawing in pencil.</p></li>
+      <li><figure><img src="img/step4-en.webp" width="1200" height="675" loading="lazy" alt="The arm is holding a column covered in scales"></figure><p>On this one, the needle will not settle.</p></li>
     </ol>
+    <button class="move" type="button" hidden><span>See it move</span><span hidden>Stop</span></button>
+    <script>
+{
+  const stills=[...document.querySelectorAll('.steps img')],button=document.querySelector('.move'),[go,halt]=button.children
+  let now=null
+  const show=i=>{
+    now?.remove()
+    now=null
+    const still=stills[i]
+    go.hidden=!!still;halt.hidden=!still
+    if(!still)return
+    const v=now=document.createElement('video')
+    v.muted=v.playsInline=true
+    v.ariaHidden='true'
+    for(const type of ['webm','mp4'])v.append(Object.assign(document.createElement('source'),{src:still.src.replace(/webp$/,type),type:'video/'+type}))
+    v.onended=()=>setTimeout(()=>{if(now===v)show(i+1)},700)
+    v.lastChild.onerror=()=>{if(now===v)show(-1)}
+    still.after(v)
+    v.play().catch(()=>{if(now===v)show(-1)})
+  }
+  button.onclick=()=>show(now?-1:0)
+  button.hidden=false
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData)new IntersectionObserver((seen,eye)=>{
+    if(seen.some(s=>s.isIntersecting)){eye.disconnect();stills[0].decode().then(()=>now||show(0),()=>{})}
+  },{threshold:.6}).observe(stills[0])
+}
+    </script>
     <div class="columns">
       <section class="before">
         <h2>Before you play</h2>
