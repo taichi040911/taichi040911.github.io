@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>if(!/^ja/i.test(navigator.language)&&location.hash!=='#ja')location.replace('en.html')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>図面に無い柱</title>
+<meta name="description" content="水深5,500mの海底施設。その床下で、ひとり柱の太さを測る。1本だけ、図面に無い。">
+<meta name="theme-color" content="#070705">
+<meta name="author" content="TAKABIKO">
+<link rel="canonical" href="https://taichi040911.github.io/not-on-the-drawing/">
+<link rel="alternate" hreflang="ja" href="https://taichi040911.github.io/not-on-the-drawing/">
+<link rel="alternate" hreflang="en" href="https://taichi040911.github.io/not-on-the-drawing/en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cbb98f' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2380140a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%232a1f12'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="図面に無い柱">
+<meta property="og:description" content="水深5,500mの海底施設。その床下で、ひとり柱の太さを測る。1本だけ、図面に無い。">
+<meta property="og:url" content="https://taichi040911.github.io/not-on-the-drawing/">
+<meta property="og:image" content="https://taichi040911.github.io/not-on-the-drawing/img/card-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="type/title.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="type/print.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Title;src:url(type/title.woff) format('woff');font-display:swap}
+@font-face{font-family:Print;src:url(type/print.woff) format('woff');font-display:swap}
+@font-face{font-family:Pencil;src:url(type/pencil.woff) format('woff');font-display:swap}
+:root{
+  --void:#070705;--lamp:#f3e6c8;--paper:#c7a468;--ink:#2a1f12;--graphite:#37322b;--red:#7a1208;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font:500 17px/1.85 Print,'Hiragino Sans','Noto Sans JP',sans-serif;color:var(--ink)}
+p,dd,li span{text-wrap:pretty;word-break:auto-phrase}
+a{color:inherit;text-underline-offset:.28em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* The first view: the void, the column, and the title standing beside it on the same drawing. */
+.hero{
+  --floor:calc(max(100svh,56.25vw)*.215);
+  --size:min(calc((100svh - var(--floor) - 6svh)/6.05),9vw);
+  position:relative;min-height:100svh;background:var(--void);color:var(--lamp);overflow:hidden;
+}
+.view{position:absolute;inset:0}
+.view img{display:block;width:100%;height:100%;object-fit:cover;object-position:76% 100%;animation:lamp 1.5s .1s ease-out both}
+.view::after{content:'';position:absolute;inset:auto 0 0;height:calc(var(--floor)*.4);background:linear-gradient(transparent,var(--paper))}
+@keyframes lamp{0%{opacity:0}30%{opacity:.34}38%{opacity:.12}100%{opacity:1}}
+h1{
+  position:absolute;z-index:1;left:6vw;bottom:var(--floor);
+  font:700 var(--size)/1 Title,Print,sans-serif;letter-spacing:0;text-shadow:0 0 .16em #000c;
+}
+:lang(ja)>body h1{writing-mode:vertical-rl;white-space:nowrap}
+.start{
+  position:absolute;z-index:1;left:calc(6vw + var(--size)*1.5);bottom:calc(var(--floor) + 3.4svh);
+  width:min(25.5em,calc(58vw - var(--size)*1.5));font-size:clamp(16px,1.42vw,23px);
+}
+.facts{font-size:.86em;line-height:1.75;margin-top:1.15em}
+.facts span{display:inline-block}
+.facts .turn{display:none}
+.other{position:absolute;z-index:2;top:max(18px,2.6svh);right:max(20px,3vw);padding:.4em .2em;color:var(--lamp);text-shadow:0 0 6px #000}
+
+/* The plate that hangs on every measured column. */
+.go{
+  --rivet:radial-gradient(circle,#4a3a22 0 2px,#a08a5e 2.4px 3.4px,transparent 3.8px);
+  display:inline-block;min-width:10.2em;margin-top:1.3em;padding:.52em 1.7em;text-align:center;text-decoration:none;
+  font:700 clamp(22px,1.95vw,31px)/1.4 Title,Print,sans-serif;color:#17110a;
+  background:var(--rivet) 9px 9px/8px 8px no-repeat,var(--rivet) calc(100% - 9px) 9px/8px 8px no-repeat,
+    var(--rivet) 9px calc(100% - 9px)/8px 8px no-repeat,var(--rivet) calc(100% - 9px) calc(100% - 9px)/8px 8px no-repeat,#e9dcb9;
+  border:2px solid #6d5630;border-radius:4px;
+}
+.go:hover{background-color:#fff3d2}
+.go:active{transform:translateY(2px)}
+
+/* English stands in three lines, as on the cover. */
+:lang(en)>body .hero{--size:min(9.4svh,7.6vw)}
+:lang(en)>body h1{position:static;margin-bottom:.34em}
+:lang(en)>body .start{left:6vw;width:min(27em,56vw)}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  :lang(en)>body .hero{--size:min(11svh,4.9vw)}
+  :lang(en)>body h1{margin-bottom:.2em;white-space:nowrap}
+  :lang(en)>body h1 br{display:none}
+  .start{font-size:15px;line-height:1.6}
+  .facts{margin-top:.8em;line-height:1.55}
+  .go{margin-top:.75em;padding:.34em 1.7em}
+}
+
+/* Below it: the inspection sheet, printed in ink and filled in with pencil. */
+.sheet{
+  padding:clamp(20px,5vw,72px) clamp(12px,4vw,56px) clamp(28px,5vw,72px);
+  background:linear-gradient(#4a3a2229 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,#4a3a2229 1px,transparent 1px) 50% 0/56px 56px,var(--paper);
+}
+.frame{max-width:1200px;margin:auto;padding:clamp(22px,4vw,54px) clamp(18px,4vw,54px) 0;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-9px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.steps img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.steps p,dd{font-family:Pencil,Print,sans-serif;color:var(--graphite)}
+.steps p{margin-top:.35em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;text-wrap:balance}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin:clamp(34px,5vw,64px) 0}
+h2{font:700 24px/1.4 Title,Print,sans-serif;margin-bottom:.55em}
+.alarm{color:var(--red)}
+.before p+p{margin-top:.7em}
+.keys ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.42em 1.4em}
+.keys li{display:flex;align-items:center;gap:.5em}
+kbd{flex:none;font:inherit;line-height:1.5;min-width:1.9em;padding:0 .45em;text-align:center;border:1.5px solid var(--ink);border-radius:4px}
+.keys p{margin-top:1em}
+.foot{display:grid;grid-template-columns:1fr minmax(0,1.32fr);gap:clamp(28px,4vw,56px);align-items:end}
+.made{font-size:14px;line-height:1.75;padding-bottom:clamp(22px,4vw,54px)}
+.made h2{font-size:17px}
+.made p+p{margin-top:.8em}
+/* A drawing keeps its title block in the bottom right corner, against the frame. */
+.block{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);margin:0 calc(clamp(18px,4vw,54px)*-1 + 6px) 6px 0;border:solid var(--ink);border-width:2px 0 0 2px}
+.block div{grid-column:span 1;padding:.35em .7em .45em;border:solid var(--ink);border-width:0 1px 1px 0}
+.block .wide{grid-column:span 2}
+dt{font-size:12.5px;line-height:1.6}
+dd{font-size:clamp(20px,1.75vw,25px);line-height:1.35}
+
+@media (max-width:1000px){
+  .steps{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr;gap:18px}
+  .block{order:2;margin-left:calc(clamp(18px,4vw,54px)*-1 + 6px)}
+  .block{border-left:0}
+  .made{padding-bottom:12px}
+}
+@media (max-width:700px){
+  .columns{grid-template-columns:1fr}
+  .block{grid-template-columns:1fr 1fr}
+  body{font-size:16px}
+}
+/* An upright phone: the title and the column share the void, the paper below them carries the button. */
+@media (max-aspect-ratio:1/1){
+  .hero{display:grid;grid-template-rows:minmax(44svh,1fr) auto;background:var(--paper);color:var(--ink)}
+  .view{position:relative;inset:auto;container-type:size;color:var(--lamp);background:var(--void);overflow:hidden}
+  .view{--floor:calc(max(100cqh,150cqw)*.2)}
+  .view img{object-position:62% 100%}
+  h1,:lang(en)>body h1{position:absolute;margin:0;left:7vw;bottom:var(--floor);font-size:min(calc((100cqh - var(--floor) - 14px)/6.05),21vw)}
+  :lang(en)>body h1{bottom:auto;top:16px;font-size:min(8.4svh,16.5vw);color:var(--lamp)}
+  .start,:lang(en)>body .start{position:static;width:auto;padding:4px 7vw 22px;font-size:clamp(15.5px,4.25vw,21px);line-height:1.7}
+  .go{display:block;margin-top:.75em;border-color:var(--ink)}
+  .facts{margin-top:.85em;line-height:1.65}
+  .other{top:10px;right:14px}
+}
+@media (max-aspect-ratio:1/1) and (pointer:coarse){.facts .turn{display:inline-block}}
+@media (prefers-reduced-motion:reduce){.view img{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="other" href="en.html" lang="en" hreflang="en">English</a>
+  <div class="view">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-tall.webp"><img src="img/hero-wide.webp" width="1920" height="1080" alt="うろこにおおわれた柱が、床下の図面を下から突きぬけて立っている" fetchpriority="high"></picture>
+    <h1>図面に無い柱</h1>
+  </div>
+  <div class="start">
+    <p>水深5,500mの海底施設。その床下で、ひとり柱の太さを測ります。1本だけ、図面に無い柱があります。</p>
+    <a class="go" href="play.html?v=d57fec112caf&amp;lang=ja">はじめる</a>
+    <p class="facts"><span>約8分、無料、登録なし。</span> <span>話の途中で「つづく」になります。</span> <span>急に大きな音が鳴ります。</span> <span class="turn">スマホは、横に持って遊びます。</span></p>
+  </div>
+</header>
+<main class="sheet">
+  <div class="frame">
+    <ol class="steps">
+      <li><img src="img/step1-ja.webp" width="1200" height="675" loading="lazy" alt="潜水艇の丸い窓から、D-2の札が付いた鉄の柱が見える"><p>柱へ近づいて、止まる。</p></li>
+      <li><img src="img/step2-ja.webp" width="1200" height="675" loading="lazy" alt="アームで柱をつかみ、計器の針が1,200を指している"><p>つかんで、針を読む。</p></li>
+      <li><img src="img/step3-ja.webp" width="1200" height="675" loading="lazy" alt="床下点検図。柱の番号の下に、測った数字が書いてある"><p>図面に、えんぴつで数字が入る。</p></li>
+      <li><img src="img/step4-ja.webp" width="1200" height="675" loading="lazy" alt="アームがつかんでいるのは、うろこにおおわれた柱"><p>この柱だけ、針が止まらない。</p></li>
+    </ol>
+    <div class="columns">
+      <section class="before">
+        <h2>遊ぶ前に</h2>
+        <p class="alarm">暗い画面、せまい所、深い海、急に鳴る大きな音、明かりが消える場面があります。</p>
+        <p>戦いはありません。危ない時は、必ず先に音と字幕で合図があります。</p>
+        <p>設定で、画面のゆれを止め、点滅を抑えられます。</p>
+        <p>ヘッドホンがおすすめです。</p>
+      </section>
+      <section class="keys">
+        <h2>操作</h2>
+        <ul>
+          <li><kbd>W</kbd><kbd>S</kbd><span>前後</span></li>
+          <li><kbd>A</kbd><kbd>D</kbd><span>旋回</span></li>
+          <li><kbd>E</kbd><kbd>Q</kbd><span>上下</span></li>
+          <li><kbd>マウス</kbd><span>見回す</span></li>
+          <li><kbd>Space</kbd><span>長押しでつかむ</span></li>
+          <li><kbd>F</kbd><span>照明</span></li>
+          <li><kbd>Tab</kbd><span>図面</span></li>
+          <li><kbd>P</kbd><span>設定</span></li>
+        </ul>
+        <p>キーは変えられます。パッドでも動きます。スマホは横に持って、画面のボタンで動かします。</p>
+      </section>
+    </div>
+    <div class="foot">
+      <section class="made">
+        <h2>AIを使った所</h2>
+        <p>生成AIで、プログラム、ゲーム内の文、英語訳を書き、設計にも使いました。形、計器、図面、表紙は、そのプログラムが描いています。音も全部、プログラムで合成しています。絵・3D・音楽・声を作るAIは使っていません。さびと金属と床の質感の写真は Poly Haven の CC0 です。遊んでいる間、AIは動きません。作る事と、公開の決まりは、人が決めています。</p>
+        <p><a href="LICENSES.txt">使った書体、写真、部品の権利</a></p>
+        <p>© TAKABIKO</p>
+      </section>
+      <dl class="block">
+        <div class="wide"><dt>図名</dt><dd>図面に無い柱</dd></div>
+        <div><dt>長さ</dt><dd>約8分</dd></div>
+        <div><dt>値段</dt><dd>無料</dd></div>
+        <div><dt>登録とダウンロード</dt><dd>要りません</dd></div>
+        <div class="wide"><dt>入っている所</dt><dd>はじめの2回の潜航</dd></div>
+        <div><dt>終わり方</dt><dd>「つづく」</dd></div>
+        <div><dt>言葉</dt><dd>日本語、英語</dd></div>
+        <div><dt>遊べる機械</dt><dd>パソコン、スマホ</dd></div>
+        <div class="wide"><dt>途中の記録</dt><dd>このブラウザに残る</dd></div>
+        <div class="wide"><dt>開発元・販売元</dt><dd>TAKABIKO</dd></div>
+        <div class="wide"><dt>日付</dt><dd>2026-12-29</dd></div>
+      </dl>
+    </div>
+  </div>
+</main>
+</body>
+</html>
