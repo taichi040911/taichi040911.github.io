@@ -1,0 +1,28 @@
+Miri Zero, the 3D model (miri.vrm)
+
+------------------------------------------------------------------------
+
+Where the parts come from
+
+The model is an edited version of two sample avatars of VRoid Studio by
+pixiv Inc.: AvatarSample_A (face, eyes, hair) and AvatarSample_B (body,
+clothes). Both were joined into one figure. The pictures on face, eyes, hair,
+body and clothes were repainted, partly over the originals, the hair and the
+jacket were reshaped, and the long coat of the last chorus was added.
+pixiv did not make, check or approve this version.
+
+------------------------------------------------------------------------
+
+Terms
+
+Everyone, companies included, may use the model, change it and pass it on for
+free. Commercial work is allowed and no credit is needed. These are the terms
+of the two samples, and they apply to this version as well:
+https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z
+
+One point is stricter in this version: the settings inside the file do not allow
+sexual or violent use of Miri Zero.
+
+This is not CC0. The rights in the samples stay with their owner.
+
+The model must not be sold on its own, and neither must its pictures.
