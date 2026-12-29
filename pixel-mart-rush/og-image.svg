@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0f0715"/>
+      <stop offset="1" stop-color="#341945"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#night)"/>
+  <circle cx="1000" cy="130" r="96" fill="#f1c40f"/>
+  <circle cx="1040" cy="96" r="96" fill="#1a0c24"/>
+  <g fill="#5b2c6f" opacity=".45">
+    <rect x="0" y="430" width="1200" height="200"/>
+    <rect x="70" y="350" width="120" height="280"/>
+    <rect x="950" y="310" width="170" height="320"/>
+  </g>
+  <text x="76" y="190" fill="#f1c40f" font-family="monospace" font-weight="700" font-size="66">PIXEL MART RUSH:</text>
+  <text x="76" y="290" fill="#fff" font-family="monospace" font-weight="700" font-size="86">MIDNIGHT RECEIPT</text>
+  <text x="82" y="380" fill="#d7bde2" font-family="sans-serif" font-weight="700" font-size="42">買うほど、夜が加速する。</text>
+  <g transform="translate(760 362)">
+    <path d="M0 55h300l-32 168H32z" fill="#8e44ad"/>
+    <path d="M48 55C56-2 92-30 150-30S244-2 252 55" fill="none" stroke="#f5e6c8" stroke-width="22"/>
+    <path d="M42 108h216M32 162h236" stroke="#f5e6c8" stroke-width="14"/>
+  </g>
+</svg>

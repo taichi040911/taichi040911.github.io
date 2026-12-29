@@ -1,0 +1,18 @@
+{
+  "name": "PIXEL MART RUSH: MIDNIGHT RECEIPT",
+  "short_name": "MIDNIGHT RUSH",
+  "description": "買うほど、夜が加速する。A deterministic midnight shopping arcade game.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f0715",
+  "theme_color": "#24152f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
