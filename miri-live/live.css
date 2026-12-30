@@ -34,7 +34,7 @@ body.watching.still, body.watching.still * { cursor: none; }
 .chip select option { color: #111; }
 .title { align-self: end; max-width: min(760px, 92vw); }
 .title h1 { margin: 0; font: 400 clamp(52px, 9.4vw, 148px)/.88 var(--serif); font-style: italic; letter-spacing: -.035em; text-wrap: balance; font-variation-settings: 'SOFT' 50, 'WONK' 1; }
-.title p { max-width: 30em; margin: 26px 0 0; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.75; color: #dbe4ffdd; }
+.title p { max-width: 30em; margin: 26px 0 0; text-wrap: pretty; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.75; color: #dbe4ffdd; }
 /* Japanese breaks only where words.mjs allows it */
 html:lang(ja) { line-break: strict; word-break: keep-all; overflow-wrap: break-word; }
 .enter { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
@@ -72,7 +72,7 @@ html:lang(ja) { line-break: strict; word-break: keep-all; overflow-wrap: break-w
 @keyframes rise { from { opacity: 0; transform: translate(-50%, 14px); } }
 .ask h2 { margin: 0; font: 400 clamp(22px, min(4.6cqh, 6.4cqw), 42px)/1.3 var(--serif); font-style: italic; text-shadow: 0 0 .6em #000; text-wrap: balance; }
 :lang(ja) .ask h2 { font-style: normal; }
-.ask p { margin: 6px 0 0; color: #dbe4ffcc; font-size: 15px; text-shadow: 0 0 6px #000; }
+.ask p { margin: 6px 0 0; text-wrap: balance; color: #dbe4ffcc; font-size: 15px; text-shadow: 0 0 6px #000; }
 .ask p.said { color: #ffd9a8; }
 .slots { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
 .slots i { width: 44px; height: 6px; border-radius: 3px; background: #ffffff2e; transition: background .15s, box-shadow .3s; }
