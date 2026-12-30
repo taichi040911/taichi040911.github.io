@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>怪獣銭湯 おじゃまの夜</title>
-<meta name="description" content="50メートルの怪獣を、タワシの仲間と洗う。欲ばって割れたら、つかまっていない人は、空へ。無料・1人で遊ぶ・1晩約3分">
+<meta name="description" content="50メートルの怪獣を、動くタワシたちと洗う。鼻ちょうちんが割れる前につかまらないと、空へ飛ばされる。無料・1人で遊ぶ・1晩約3分">
 <meta property="og:type" content="website">
 <meta property="og:title" content="怪獣銭湯 おじゃまの夜">
-<meta property="og:description" content="50メートルの怪獣を、タワシの仲間と洗う。欲ばって割れたら、つかまっていない人は、空へ。無料・1人で遊ぶ・1晩約3分">
+<meta property="og:description" content="50メートルの怪獣を、動くタワシたちと洗う。鼻ちょうちんが割れる前につかまらないと、空へ飛ばされる。無料・1人で遊ぶ・1晩約3分">
 <meta property="og:url" content="https://taichi040911.github.io/kaiju-bathhouse/">
 <meta property="og:image" content="https://taichi040911.github.io/kaiju-bathhouse/cover-ja.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,10 +69,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media(max-width:700px) and (min-height:600px){#say{top:29%}}
 #say.on{animation:pop 1.7s both}@media (prefers-reduced-motion:reduce){#say.on{opacity:1}}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}20%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
-#keys{position:absolute;left:var(--l);bottom:var(--b);display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px var(--yoru),0 0 8px var(--yoru);max-width:calc(100vw - 28px)}
+#keys{position:absolute;left:var(--l);bottom:var(--b);display:flex;flex-wrap:wrap;gap:7px 13px;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px var(--yoru),0 0 8px var(--yoru);max-width:calc(100vw - 28px)}
 /* もう使ったキーだけを、うすくする */
-@media(max-width:1060px){#keys{gap:6px 6px;font-size:12px}#keys kbd{font-size:12px;padding-inline:6px;margin-right:4px}}#keys span{transition:opacity .6s}#keys.late .known{opacity:.4}
-#keys kbd{font:900 13px/1 var(--maru);background:var(--ki);color:var(--sumi);padding:4px 8px 5px;border-radius:5px;margin-right:5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);text-shadow:none}
+@media(max-width:1060px){#keys{gap:7px 9px}#keys kbd{padding-inline:7px;margin-right:4px}}#keys span{transition:opacity .6s}#keys.late .known{opacity:.4}
+#keys kbd{font:900 15px/1 var(--maru);background:var(--ki);color:var(--sumi);padding:4px 8px 5px;border-radius:5px;margin-right:5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);text-shadow:none}
 /* キー一覧の行数に合わせて、その上に操作のヒントと取り分を置く */
 #hud:not(.touch){display:grid;grid-template-rows:minmax(0,1fr) auto}
 #hud:not(.touch) #keys{grid-row:2;position:static;align-content:flex-end;min-height:50px;margin:0 var(--r) var(--b) var(--l)}
@@ -224,10 +224,20 @@ html[lang=en] #title h1{font-size:clamp(33px,8.4vw,104px)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #title small.note{display:block;width:max-content;max-width:100%;margin-top:12px;color:var(--yuge);font-size:14px;font-weight:700;background:rgba(15,21,44,.62);border-radius:8px;padding:5px 10px 6px}
 #who{display:flex;gap:10px;margin-top:4px}
-#title .facts{max-width:none;margin-top:4px;font-size:clamp(12.5px,3.45vw,15px);line-height:1.45;color:#ffdf8a;text-autospace:no-autospace}
+/* 文は、動く背景に直に乗せない。板の上に置く。2つの遊び方の説明は、それぞれのボタンの中に入れる。ほかのボタンは下の段で、イワオの顔をよける */
+#title .lead{margin-top:14px;width:fit-content;max-width:min(100%,27em);background:rgba(15,21,44,.78);border-radius:12px;padding:10px 15px 11px}#title .lead p{margin:0;max-width:none;font-size:clamp(16px,1.5vw,18px);line-height:1.6;text-shadow:none}
+#title .go,#title #nite{text-align:left}#title .go small,#title #nite small{display:block;font:700 14px/1.45 var(--maru);text-wrap:pretty;word-break:auto-phrase}#title #nite{padding-bottom:13px}#title #nite small{margin-top:7px}
+#title .go small{max-width:21em;margin:10px -16px -9px;padding:6px 11px 7px;border-radius:9px;background:rgba(64,12,0,.46)}
+#title .minor{margin-top:11px;gap:8px}#title .minor .sub{font-size:15px;padding:12px 16px 14px;min-height:44px}
+#noren{position:fixed;inset:0 0 auto;height:74vh;z-index:40;display:flex;gap:.6vw;pointer-events:none;perspective:1100px;visibility:hidden}#noren i{flex:1;display:grid;place-items:center;font:400 min(17vw,44vh)/1 var(--disp);color:var(--yuge);background:linear-gradient(#c79a5c 0 14px,#16203d 14px 20px,var(--ai) 20px);border-radius:0 0 6px 6px;transform-origin:50% 0;box-shadow:0 18px 40px rgba(8,12,28,.45)}
+#noren.pass{visibility:visible}#noren.pass i{animation:noren 1.05s cubic-bezier(.35,.05,.35,1) both}#noren.pass i:nth-child(1),#noren.pass i:nth-child(4){animation-delay:.05s}
+@keyframes noren{0%{transform:translateY(-104%)}26%{transform:translateY(0)}34%{transform:translateY(-2.5%)}50%{transform:scale(1.05) rotateX(5deg);opacity:1}88%{opacity:1}100%{transform:translateY(-6%) scale(1.9) rotateX(-84deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#noren{display:none}}
+#title{gap:12px}@media(max-height:760px){#title h1 small{margin-top:.3em}#title .lead{margin-top:10px}html[lang=en] #title h1{font-size:clamp(33px,7.4vw,92px)}}@media(max-height:700px) and (max-width:560px){#title .lead{padding:8px 12px 9px}#title .lead p{line-height:1.5}#title .go{padding:12px 22px 14px}#title .go small{margin:7px -12px -7px;padding:5px 9px 6px}#title #nite{padding:11px 18px 12px}#title .minor{margin-top:9px}}
+#title .lead .facts{max-width:none;margin-top:4px;font-size:clamp(12.5px,3.45vw,15px);line-height:1.45;color:#ffdf8a;text-autospace:no-autospace}
 /* 低い画面では、1行ふえた分をすき間でゆずる。横向きのスマホは題名を1行にして、家賃と更新の行まで画面に入れる */
 @media(max-height:600px){#title p{margin-top:6px}#title .row{gap:8px}#title small.note{margin-top:6px}}
-@media(max-height:430px){#title h1{font-size:42px}html[lang=en] #title h1{font-size:34px}#title h1 br{display:none}#title h1 small{font-size:20px;margin:0 0 0 14px}#title p{max-width:34em}#title .facts{font-size:13.5px}}
+@media(max-height:430px){#title h1{font-size:42px}html[lang=en] #title h1{font-size:34px}#title h1 br{display:none}#title h1 small{font-size:20px;margin:0 0 0 14px}#title p{max-width:34em}#title .lead{max-width:37em;margin-top:9px;padding:7px 13px 8px}#title .lead p{line-height:1.5}#title .lead .facts{font-size:13.5px;margin-top:2px}#title .go{padding:13px 24px 15px;font-size:20px}#title .go small{margin:8px -12px -6px;padding:4px 9px 5px;font-size:13.5px}#title #nite small{font-size:13.5px}#title .minor{margin-top:8px}}
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--ai);font-weight:700;z-index:9;transition:opacity .5s}
 #load b{font:400 clamp(34px,8vw,64px)/1 var(--disp)}#load div{width:min(260px,60vw);height:10px;border-radius:9px;background:var(--yoru);overflow:hidden}#load div i{display:block;height:100%;width:6%;background:var(--shu);border-radius:9px;transition:width .2s}
 #mist{z-index:8;opacity:0;background:radial-gradient(120% 90% at 50% 70%,#fff,#e6eefc 55%,#c8d6f2);transition:opacity .32s}
@@ -236,10 +246,10 @@ html[lang=en] #title h1{font-size:clamp(33px,8.4vw,104px)}
 <div id="load"><b>怪獣銭湯</b><div><i id="bar"></i></div><span id="loadt">湯をわかしています</span></div>
 <div class="ov" id="title" hidden>
   <div><h1>怪獣銭湯<br><small>おじゃまの夜</small></h1>
-  <p>体長50メートルの怪獣を、タワシの仲間と洗う銭湯。最後に、鼻ちょうちんがふくらみます。欲ばって割れたら、つかまっていない人は、空へ。</p>
-  <p class="facts">1人で遊ぶ・1晩 約3分・無料・登録なし</p></div>
-  <div><div class="row"><button class="go" id="start">のれんをくぐる</button><button class="sub" id="mates" hidden></button><button class="sub" id="fresh" hidden>はじめから</button><button class="sub" id="nite">1晩だけ（家賃なし）</button><button class="sub" id="how">遊び方</button><button class="sub" id="opt">オプション</button><button class="sub" id="rec" hidden>くらべる</button><a class="sub" id="lang" href="en.html" style="text-decoration:none">English</a></div>
-  <small class="note" id="cond"></small><button id="news"></button></div>
+  <div class="lead"><p>体長50メートルの怪獣イワオを、動くタワシたちと洗います。夜の終わりに、鼻ちょうちんがふくらみます。大きいほどお代がふえますが、割れる前につかまらないと、空へ飛ばされます。</p>
+  <p class="facts">1人で遊ぶ・1晩 約3分・無料・登録なし</p></div></div>
+  <div><div class="row"><button class="go" id="start"><span id="start-t">のれんをくぐる</span><small id="cond"></small></button><button class="sub" id="nite">1晩だけ（家賃なし）<small>好きな夜をえらんで、1晩で終わり</small></button><button class="sub" id="mates" hidden></button><button class="sub" id="fresh" hidden>はじめから</button></div>
+  <div class="row minor"><button class="sub" id="how">遊び方</button><button class="sub" id="opt">オプション</button><button class="sub" id="rec" hidden>くらべる</button><a class="sub" id="lang" href="en.html" style="text-decoration:none">English</a><button id="news"></button></div></div>
 </div>
 
 <style>
@@ -371,6 +381,7 @@ html[lang=en] #title h1{font-size:clamp(33px,8.4vw,104px)}
 <p id="p-say" role="status" hidden></p>
 <div class="sheet" id="shot" hidden><div role="dialog" aria-label="朝刊の絵"><header><h2>朝刊の絵</h2><button class="sub" id="shotx">とじる</button></header><img id="shoti" aria-label="朝刊の絵"><p id="shotm"></p></div></div>
 <div class="ov" id="mist"></div>
+<div id="noren" aria-hidden="true"></div>
 
 <script src="three.min.js"></script>
 <script src="body.js"></script>
