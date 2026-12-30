@@ -11,6 +11,7 @@
   /* 特別な夜（第11集）。名前、ひとこと、絵、始まりの札 */
   const NIGHT = {
     usual: ['いつもの夜', 'おじゃまは、いろいろ。まずはここから', 'iwao'],
+    yukkuri: ['ゆっくりの夜', 'おじゃまは来ません。10分か、全部きれいになるまで', 'oke', '今夜はおじゃまなし。ゆっくりどうぞ'], // 「1晩だけ」でだけ選べる。時間に追われずに洗いたい人のため
     kamome: ['カモメの夜', 'カモメが次々に来る。守る人と、洗う人に分かれる', 'kamome', '今夜はカモメがたくさん。影が来たら「つかまる」'],
     teiden: ['停電の夜', 'ちょうちんが消えて、まっくら。光るのは、泡と、イワオのふちだけ', 'dark', 'もうすぐ停電。「光らせる」で、まわりが少し見えます'],
     komori: ['子守の夜', 'イワオの孫のマメを、寝かせながら洗う。そばで強くこすると、起きる', 'mame', 'マメは、「やさしく」洗うと寝ます。寝たら、そばで「しっかり」は使わない'],
@@ -214,8 +215,8 @@
   /* ================= 夜を始める、終える ================= */
   let net = null, meet = null, quitT = 0, endT = 0, best = null, snapQ = null, rec = null, lastRep = null, day = recs.length + 1;
   const mist = f => { $('mist').classList.add('on'); setTimeout(() => { f(); $('mist').classList.remove('on'); }, 330); };
-  function condText(c) { const oj = { none: 'なし', few: 'すこし', some: 'ふつう', many: 'たくさん' }[c.ojama]; return `今夜：${NIGHT[c.night][0]}　${C.NIGHTS[c.night].kinds ? '' : `おじゃま：${oj}　`}反応：${c.react ? 'あり' : 'なし'}　タワシ：${c.taw}体　${c.sec}秒`; }
-  const optsOf = () => ({ people: 1, tawashi: cfg.taw, sec: cfg.sec, reactions: cfg.react, ojama: cfg.ojama, kinds: { kamome: cfg.kamome, muzumuzu: cfg.muzumuzu, mame: cfg.mame, akaname: cfg.akaname, yubozu: cfg.yubozu }, night: cfg.night, items: cfg.items && cfg.react, shuffle: cfg.shuffle, nap: cfg.react });
+  function condText(c) { if (c.night === 'yukkuri') c = Object.assign({}, c, { sec: 600, ojama: 'none' }); const oj = { none: 'なし', few: 'すこし', some: 'ふつう', many: 'たくさん' }[c.ojama]; return `今夜：${NIGHT[c.night][0]}　${C.NIGHTS[c.night].kinds ? '' : `おじゃま：${oj}　`}反応：${c.react ? 'あり' : 'なし'}　タワシ：${c.taw}体　${c.sec}秒`; }
+  const optsOf = () => Object.assign({ people: 1, tawashi: cfg.taw, sec: cfg.sec, reactions: cfg.react, ojama: cfg.ojama, kinds: { kamome: cfg.kamome, muzumuzu: cfg.muzumuzu, mame: cfg.mame, akaname: cfg.akaname, yubozu: cfg.yubozu }, night: cfg.night, items: cfg.items && cfg.react, shuffle: cfg.shuffle, nap: cfg.react }, cfg.night === 'yukkuri' ? { sec: 600, ojama: 'none' } : null); // ゆっくりの夜は、札の長さとおじゃまを上書きする
   /* ================= 家賃の日まで：3晩ごとに家賃を払う（規則は week.js） ================= */
   const KW = window.KWeek, yen = KNapView.yen, book = { wk: null, best: 0, top: 0 }; let wk = null, till = null, votes = {};
   /* 週の記録。書きかえる前に、1つ前の物を残す。読めない時は、そちらから始める */
@@ -400,7 +401,7 @@
   /* 店じまいの時：わけのあとに、次に変えられる事を1つ */
   const hint = r => r.nap && r.nap.lost > 600 ? '鼻ちょうちんは、割れる前につかまると、のこります。' : r.falls >= 4 ? '前ぶれが見えたら、すぐつかまると、洗う時間がふえます。' : r.clean < 60 ? '黒い汚れがかたまった所から洗うと、早くきれいになります。' : '倍率の高い夜をえらぶと、お代がふえます。';
   /* 更新の記録。新しい物を上に。できていない物の日付は書かない */
-  const LOG = [['12月30日', ['はじめの画面で、2つの遊び方のちがいを、ボタンの中に出しました。小さい画面でも、字が読みやすくなりました。', '案内の札を、1枚ずつ、読み終わるまで出します。やり終えた事の札は、すぐ下がります。', '「つかまって！」の下に、何が来るのかを毎回出します。湯に落ちた時も、わけを毎回出します。']], ['12月29日', ['横向きのスマホで、はじめの画面の家賃と更新の記録が、下に切れないようにしました。']], ['12月24日', ['「つかまって！」は、ゆれが自分に届く時だけ出ます。耐えたら「耐えた！」と出て、注文の数がふえます。ちょんと押しただけでも、つかまれます。', '強さがちがう時は、合うほうのボタンがゆれます。好みを知っている所では、合うボタンに輪がつきます。', '画面の外にいるおじゃまを、画面のふちの顔と矢印で教えます。松が前をふさぐ時は、すけて見えます。', '棚の物を、数字がふえるだけの物から、する事が変わる物に入れかえました。石けんは泡の道をすべり、枕は1回だけ割れるのをふせぎ、呼び鈴はタワシを全力にします。', '湯に落ちてからもどるまでを、5秒から4秒に縮めました。もどった直後に、続けて飛ばされる事もなくなりました。', 'キー、視点の速さと上下の向きを変えられます。ゲームパッドだけでも、のれんから遊べます。']]], NEXT = ['帽子や名札など、自分らしくできる物をふやします。'];
+  const LOG = [['12月30日', ['洗い終えた所が光ると、イワオがよろこびます。「1晩だけ」に、おじゃまの来ない「ゆっくりの夜」を足しました。', 'はじめの画面で、2つの遊び方のちがいを、ボタンの中に出しました。小さい画面でも、字が読みやすくなりました。', '案内の札を、1枚ずつ、読み終わるまで出します。やり終えた事の札は、すぐ下がります。', '「つかまって！」の下に、何が来るのかを毎回出します。湯に落ちた時も、わけを毎回出します。']], ['12月29日', ['横向きのスマホで、はじめの画面の家賃と更新の記録が、下に切れないようにしました。']], ['12月24日', ['「つかまって！」は、ゆれが自分に届く時だけ出ます。耐えたら「耐えた！」と出て、注文の数がふえます。ちょんと押しただけでも、つかまれます。', '強さがちがう時は、合うほうのボタンがゆれます。好みを知っている所では、合うボタンに輪がつきます。', '画面の外にいるおじゃまを、画面のふちの顔と矢印で教えます。松が前をふさぐ時は、すけて見えます。', '棚の物を、数字がふえるだけの物から、する事が変わる物に入れかえました。石けんは泡の道をすべり、枕は1回だけ割れるのをふせぎ、呼び鈴はタワシを全力にします。', '湯に落ちてからもどるまでを、5秒から4秒に縮めました。もどった直後に、続けて飛ばされる事もなくなりました。', 'キー、視点の速さと上下の向きを変えられます。ゲームパッドだけでも、のれんから遊べます。']]], NEXT = ['帽子や名札など、自分らしくできる物をふやします。'];
   $('news').textContent = `更新 ${LOG[0][0]}`; $('news').onclick = () => { $('logl').innerHTML = LOG.map(([d, L]) => `<h3>${d}</h3><ul>${L.map(t => `<li>${t}</li>`).join('')}</ul>`).join('') + `<h3>次に直す物</h3><ul>${NEXT.map(t => `<li>${t}</li>`).join('')}</ul>`; $('logs').hidden = false; }; $('logx').onclick = () => { $('logs').hidden = true; };
 
   /* のれんや札の画面を、ゲームパッドと Enter だけで動かす */
@@ -474,7 +475,7 @@
       case 'book': if (e.sweet) sweetKnown[e.z] = 1; break;
       case 'held': if (mine) heldUp(); break; case 'netted': if (mine) heldUp('港の網が、守った！'); break; case 'signal': watchSignal(e); if (mine) { $('tip').classList.add('dim'); clearTimeout(dimT); dimT = setTimeout(() => $('tip').classList.remove('dim'), 1700); } break;
       case 'tell': if (!n.inReach(me, e.id) && me.mode === 'run') tip('far', 'いまのゆれは、ここには来ません。つかまらなくても平気です', 'iwao', 6, 2.6); break; case 'react': slowT = .15; if (e.id === 'sleepy_roll') snap('roll', me.id, .75); break;
-      case 'fling': if (mine && e.why !== 'nap') { snap(e.why === 'itch' ? 'sweep' : 'fling', me.id, .45); { const w = WHY[e.why]; if (w) tip('why-' + e.why, w[0], w[1], 10, 3.6, null, true); else tip('fall', '落ちても、湯の柱ですぐ戻れます', 'oke', 5, 3); } buzz(60); } break; case 'zone': if (near) stopT = .08; break;
+      case 'fling': if (mine && e.why !== 'nap') { snap(e.why === 'itch' ? 'sweep' : 'fling', me.id, .45); { const w = WHY[e.why]; if (w) tip('why-' + e.why, w[0], w[1], 10, 3.6, null, true); else tip('fall', '落ちても、湯の柱ですぐ戻れます', 'oke', 5, 3); } buzz(60); } break; case 'zone': stopT = .08; if (!n.nap) { say(`${B.ZONES[e.z].ja}、ぴかぴか！`); $('say').style.fontSize = 'clamp(22px,3.4vw,36px)'; buzz(30); /* 長いので、地図と鏡の間に収まる大きさに */ } break;
       case 'oj': if (e.kind === 'mame') tip('mame', '孫のマメが来ました。そばで「やさしく」こすると、洗えます', 'mame', 5, 5, () => oj('mame', o => !o.calm)); else if (e.kind === 'akaname') tip('aka', 'アカナメが来ました。なめた所は、すべります。まわりをこすって泡だらけにすると、にがくて帰ります', 'akaname', 4, 5, () => oj('akaname', o => !o.calm && o.st !== 'bitter')); else if (e.kind === 'muzumuzu') setTimeout(() => { const itchy = () => oj('muzumuzu', o => o.id === e.id && o.st === 'hide' && !o.found); if (mode === 'play' && itchy()) { if (cfg.help) nudge('glow'); tip('itch', '肌がぴくぴくしています。「光らせる」（{glow}）で、かゆい所をさがして', 'muzumuzu', 5, 5, itchy); } }, 3600); break;
       case 'mameBump': if (mine) tip('bump', 'マメに、はねられました。「やさしく」こすると、止まります', 'mame', 8, 3, () => oj('mame', o => !o.calm)); break; case 'gullSteal': snap('steal', e.p, .5); if (mine) tip('steal', 'ブラシを取られました。カモメが真上に来た時に「つかまる」（{hold}）と、取り返せます。待っても、もどります', 'kamome', 8, 6, () => !me.brush, true); break;
       case 'gullBonk': if (mine) heldUp(e.ok ? '' : '港の網が、守った！'); break; case 'gullMiss': if (mine) say('かわした！'); break; case 'gullGrab': if (mine || e.of === me.id) say(n.players.some(q => q.id === e.of && q.tawashi) ? 'タワシ、助けた！' : 'ブラシ、取り返した！'); break; case 'brushBack': if (mine) say('ブラシ、もどった'); break;

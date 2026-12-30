@@ -67,7 +67,7 @@
   /* ================= 特別な夜（第11集の案。数値は仮） =================
      kinds：出るおじゃま　first / every：最初と、次までの秒　cap：1人、2人、3人、4人からの、同時に出る上限 */
   const NIGHTS = {
-    usual: { ja: 'いつもの夜' },
+    usual: { ja: 'いつもの夜' }, yukkuri: { ja: 'ゆっくりの夜' },
     kamome: { ja: 'カモメの夜', kinds: ['kamome'], first: 7, every: 8.5, cap: [2, 2, 3, 3] },
     teiden: { ja: '停電の夜', dark: 7 },
     komori: { ja: '子守の夜', kinds: ['mame'], first: 4, every: 3, cap: [1, 1, 1, 1], wake: 24 },
